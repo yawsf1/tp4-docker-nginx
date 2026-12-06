@@ -1,0 +1,132 @@
+=== docker --version ===
+Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+
+=== docker pull nginx:1.27-alpine ===
+1.27-alpine: Pulling from library/nginx
+39c2ddfd6010: Pulling fs layer
+d7e507024086: Pulling fs layer
+61ca4f733c80: Pulling fs layer
+f18232174bc9: Pulling fs layer
+b464cfdf2a63: Pulling fs layer
+197eb75867ef: Pulling fs layer
+81bd8ed7ec67: Pulling fs layer
+34a64644b756: Pulling fs layer
+b464cfdf2a63: Download complete
+197eb75867ef: Download complete
+34a64644b756: Download complete
+d7e507024086: Download complete
+81bd8ed7ec67: Download complete
+f18232174bc9: Download complete
+2a84448aca9c: Download complete
+39c2ddfd6010: Download complete
+f18232174bc9: Pull complete
+9261b9aff737: Download complete
+61ca4f733c80: Download complete
+b464cfdf2a63: Pull complete
+d7e507024086: Pull complete
+61ca4f733c80: Pull complete
+197eb75867ef: Pull complete
+34a64644b756: Pull complete
+81bd8ed7ec67: Pull complete
+39c2ddfd6010: Pull complete
+Digest: sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+Status: Downloaded newer image for nginx:1.27-alpine
+docker.io/library/nginx:1.27-alpine
+
+=== docker build -t tp-nginx:v1 . ===
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 292B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 72B 0.0s done
+#3 DONE 0.1s
+
+#4 [1/2] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#4 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 1.66kB done
+#5 DONE 0.3s
+
+#4 [1/2] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#4 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.3s done
+#4 DONE 0.5s
+
+#6 [2/2] COPY index.html /usr/share/nginx/html/index.html
+#6 DONE 0.3s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 0.3s done
+#7 exporting manifest sha256:d5c02f92ca8d982579226bae0bfb2821475d10cca3a3102d44d3593223271934
+#7 exporting manifest sha256:d5c02f92ca8d982579226bae0bfb2821475d10cca3a3102d44d3593223271934 0.4s done
+#7 exporting config sha256:07945a0630561cb19cf6618a50279cb4fa2169ee16eb6032284e0fc3dd84ced1
+#7 exporting config sha256:07945a0630561cb19cf6618a50279cb4fa2169ee16eb6032284e0fc3dd84ced1 0.0s done
+#7 exporting attestation manifest sha256:cf164c16bbadfbc51a4eb5a942d01639c4d60c6aecd3d1a11e44ba92190b4f00 0.1s done
+#7 exporting manifest list sha256:da9f85d26ebb14f833cd6181448a7a3779525019e891b778ee88b26f53744b1d 0.0s done
+#7 naming to docker.io/library/tp-nginx:v1 done
+#7 unpacking to docker.io/library/tp-nginx:v1 0.1s done
+#7 DONE 1.0s
+
+=== docker images tp-nginx ===
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA
+tp-nginx:v1   da9f85d26ebb       73.6MB           21MB        
+
+=== docker run -d --name web2 -p 8082:80 nginx:1.27-alpine ===
+913424e4d295fb9cabea0b33750749047e2073417072cc230e3fb43aa26c5a4d
+
+=== curl http://localhost:8082 ===
+HTTP 200
+<title>Welcome to nginx!</title>
+
+=== docker logs web2 ===
+2026/12/06 20:34:54 [notice] 1#1: start worker process 31
+2026/12/06 20:34:54 [notice] 1#1: start worker process 32
+2026/12/06 20:34:54 [notice] 1#1: start worker process 33
+172.17.0.1 - - [06/Dec/2026:20:34:56 +0000] "GET / HTTP/1.1" 200 615 "-" "curl/8.5.0" "-"
+172.17.0.1 - - [06/Dec/2026:20:34:56 +0000] "GET / HTTP/1.1" 200 615 "-" "curl/8.5.0" "-"
+
+=== docker stop/rm web2 ===
+web2
+web2
+
+=== docker run -d --name monsite -p 8081:80 tp-nginx:v1 ===
+425c4a44171aeeb7409e3fc740da99ba5ca2c068e6376b82c9ea3a744dd7c134
+
+=== curl http://localhost:8081 ===
+HTTP 200
+<h1>Bienvenue dans Docker</h1>
+<h2>Premier Dockerfile</h2>
+
+=== docker ps ===
+NAMES     IMAGE         STATUS         PORTS
+monsite   tp-nginx:v1   Up 2 seconds   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+
+=== docker logs monsite ===
+2026/12/06 20:35:01 [notice] 1#1: start worker process 31
+2026/12/06 20:35:01 [notice] 1#1: start worker process 32
+172.17.0.1 - - [06/Dec/2026:20:35:03 +0000] "GET / HTTP/1.1" 200 1618 "-" "curl/8.5.0" "-"
+172.17.0.1 - - [06/Dec/2026:20:35:03 +0000] "GET / HTTP/1.1" 200 1618 "-" "curl/8.5.0" "-"
+
+=== docker image inspect (extrait) ===
+Id=sha256:da9f85d26ebb14f833cd6181448a7a3779525019e891b778ee88b26f53744b1d Size=20976020 ExposedPorts=map[80/tcp:map[]]
+
+=== docker history ===
+CREATED BY                                      SIZE
+EXPOSE [80/tcp]                                 0B
+COPY index.html /usr/share/nginx/html/index.…   24.6kB
+LABEL org.opencontainers.image.title=tp-ngin…   0B
+RUN /bin/sh -c set -x     && apkArch="$(cat …   38.7MB
+ENV NJS_RELEASE=1                               0B
+
+=== arret et suppression ===
+monsite
+monsite
