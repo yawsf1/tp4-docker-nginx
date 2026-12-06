@@ -92,10 +92,13 @@ docker rm monsite
 
 Résultat attendu : la page affiche « Bienvenue dans Docker » et « Premier Dockerfile ».
 
+![Page servie par Nginx dans le conteneur](preuves/nginx-page.jpeg)
+
 ## 4. Preuves d'exécution
 
 Les sorties de build, de lancement et de `curl` sont conservées dans
-[`preuves/docker-tp.txt`](preuves/docker-tp.txt).
+[`preuves/docker-tp.txt`](preuves/docker-tp.txt) ; la capture ci-dessus prouve le rendu
+réel de la page servie par le conteneur Nginx.
 
 ## 5. Réponses aux questions
 
